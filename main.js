@@ -145,10 +145,15 @@ function chooseOption(i) {
 
     /* On a phone the feedback lands below the fold: scroll the question area
        to its end so the explanation is readable without hunting for it. */
-    const scroller = document.querySelector(".quiz-scroll-body");
-    if (scroller && scroller.scrollTo) {
-        scroller.scrollTo({ top: scroller.scrollHeight, behavior: "smooth" });
-    }
+    setTimeout(function () {
+        const scroller = document.querySelector(".quiz-scroll-body");
+        const hintEl = $("hint-box");
+        if (hintEl && hintEl.scrollIntoView) {
+            hintEl.scrollIntoView({ behavior: "smooth", block: "end" });
+        } else if (scroller && scroller.scrollTo) {
+            scroller.scrollTo({ top: scroller.scrollHeight, behavior: "smooth" });
+        }
+    }, 60);
 }
 
 function goNext() {
