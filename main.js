@@ -142,6 +142,12 @@ function chooseOption(i) {
     });
 
     $("next-btn").disabled = false;
+
+    /* On a phone the feedback can land below the fold: bring it into view */
+    const hintEl = $("hint-box");
+    if (hintEl.scrollIntoView) {
+        hintEl.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
 }
 
 function goNext() {
