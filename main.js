@@ -143,10 +143,11 @@ function chooseOption(i) {
 
     $("next-btn").disabled = false;
 
-    /* On a phone the feedback can land below the fold: bring it into view */
-    const hintEl = $("hint-box");
-    if (hintEl.scrollIntoView) {
-        hintEl.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    /* On a phone the feedback lands below the fold: scroll the question area
+       to its end so the explanation is readable without hunting for it. */
+    const scroller = document.querySelector(".quiz-scroll-body");
+    if (scroller && scroller.scrollTo) {
+        scroller.scrollTo({ top: scroller.scrollHeight, behavior: "smooth" });
     }
 }
 
