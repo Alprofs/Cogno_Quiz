@@ -147,13 +147,8 @@ function chooseOption(i) {
        to its end so the explanation is readable without hunting for it. */
     setTimeout(function () {
         const scroller = document.querySelector(".quiz-scroll-body");
-        const hintEl = $("hint-box");
-        if (hintEl && hintEl.scrollIntoView) {
-            hintEl.scrollIntoView({ behavior: "smooth", block: "end" });
-        } else if (scroller && scroller.scrollTo) {
-            scroller.scrollTo({ top: scroller.scrollHeight, behavior: "smooth" });
-        }
-    }, 60);
+        if (scroller) scroller.scrollTop = scroller.scrollHeight;
+    }, 90);
 }
 
 function goNext() {
