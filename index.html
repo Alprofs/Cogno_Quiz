@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" id="html-root">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cogno Practical Quiz</title>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Poppins:wght@500;700;800;900&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>
+    <link rel="stylesheet" href="style.css?v=1">
+</head>
+
+<body>
+    <div id="app-container">
+
+        <!-- Home -->
+        <div id="home-screen" class="screen active">
+            <header class="top-nav-bar">
+                <span class="sheet-pill">Pharmacognosy II</span>
+                <h1 class="brand-title">Cogno<br>Practical Quiz</h1>
+                <p class="brand-subtitle">Powdered fragments and dried leaves, one question at a time</p>
+            </header>
+
+            <main class="modes-grid" id="home-grid"></main>
+
+            <footer id="home-footer">
+                <p class="created-by">This website was created by</p>
+                <div class="author-wrapper">
+                    <span class="author-name" id="author-name">𝓐𝓱𝓶𝓮𝓭 𝓜𝓸𝓼𝓽𝓪𝓯𝓪</span>
+                </div>
+            </footer>
+        </div>
+
+        <!-- Quiz -->
+        <div id="quiz-screen" class="screen">
+            <header class="quiz-topbar">
+                <button type="button" class="icon-round-btn exit-btn" onclick="exitQuiz()" title="Exit">
+                    <svg viewBox="0 0 24 24"><path fill="currentColor" d="M19 6.41L17.59 5L12 10.59L6.41 5L5 6.41L10.59 12L5 17.59L6.41 19L12 13.41L17.59 19L19 17.59L13.41 12z"/></svg>
+                </button>
+                <div class="progress-outer">
+                    <div id="bar" class="progress-inner"><span class="progress-shine"></span></div>
+                </div>
+            </header>
+
+            <div class="quiz-scroll-body">
+                <div class="meta-strip">
+                    <span id="round-info" class="round-badge">Quiz</span>
+                    <span id="counter" class="counter-badge">0 / 0</span>
+                </div>
+
+                <div class="question-container">
+                    <div id="q-img-box" class="q-img-box">
+                        <img id="q-img" class="quiz-img" alt="">
+                    </div>
+                    <div id="q-txt" class="question-text">...</div>
+                </div>
+
+                <div id="opt-box" class="options-grid"></div>
+
+                <div id="hint-box" class="duo-hint-card">
+                    <div class="hint-header">
+                        <svg viewBox="0 0 24 24"><path fill="currentColor" d="M9 21c0 .55.45 1 1 1h4c.55 0 1-.45 1-1v-1H9v1zm3-19C8.14 2 5 5.14 5 9c0 2.38 1.19 4.47 3 5.74V17c0 .55.45 1 1 1h6c.55 0 1-.45 1-1v-2.26c1.81-1.27 3-3.36 3-5.74c0-3.86-3.14-7-7-7z"/></svg>
+                        <span id="hint-title">Answer</span>
+                    </div>
+                    <div id="hint-content" class="hint-body"></div>
+                </div>
+            </div>
+
+            <footer class="quiz-footer">
+                <button type="button" id="next-btn" class="duo-btn duo-btn-primary" onclick="goNext()" disabled>
+                    <span id="next-label">Next</span>
+                    <svg viewBox="0 0 24 24" width="20" height="20"><path fill="currentColor" d="M10 6L8.59 7.41L13.17 12l-4.58 4.59L10 18l6-6z"/></svg>
+                </button>
+            </footer>
+        </div>
+
+        <!-- Results -->
+        <div id="result-screen" class="screen">
+            <header class="quiz-topbar">
+                <button type="button" class="icon-round-btn exit-btn" onclick="goHome()" title="Home">
+                    <svg viewBox="0 0 24 24"><path fill="currentColor" d="M19 6.41L17.59 5L12 10.59L6.41 5L5 6.41L10.59 12L5 17.59L6.41 19L12 13.41L17.59 19L19 17.59L13.41 12z"/></svg>
+                </button>
+                <h2 class="gallery-title" id="result-title">Result</h2>
+            </header>
+            <div class="gallery-body" id="result-body"></div>
+            <footer class="quiz-footer">
+                <button type="button" class="duo-btn duo-btn-secondary" onclick="goHome()">Home</button>
+                <button type="button" class="duo-btn duo-btn-primary" onclick="retryQuiz()">Try again</button>
+            </footer>
+        </div>
+    </div>
+
+    <script src="data.js?v=1"></script>
+    <script src="main.js?v=1"></script>
+</body>
+
+</html>
